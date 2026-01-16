@@ -1,0 +1,42 @@
+<%- include('partials/header') %>
+
+<h2 class="mb-4">Minhas Licenças</h2>
+
+<% if (licenses.length === 0) { %>
+    <div class="alert alert-info">Você não possui licenças ativas. Entre em contato com um administrador.</div>
+<% } else { %>
+    <div class="row">
+        <% licenses.forEach(license => { %>
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <strong><%= license.scriptName %></strong>
+                        <span class="badge bg-<%= license.isActive ? 'success' : 'danger' %>">
+                            <%= license.isActive ? 'Ativo' : 'Inativo' %>
+                        </span>
+                    </div>
+                    <div class="card-body">
+                        <p><strong>Chave:</strong> <code><%= license.key %></code></p>
+                        
+                        <form action="/license/update-ip" method="POST">
+                            <input type="hidden" name="licenseId" value="<%= license.id %>">
+                            <div class="mb-3">
+                                <label for="ip-<%= license.id %>" class="form-label">IP Autorizado</label>
+                                <div class="input-group">
+                                    <input type="text" class="form-control" id="ip-<%= license.id %>" name="ip" 
+                                           value="<%= license.ip || '' %>" placeholder="Ex: 192.168.1.1">
+                                    <button class="btn btn-outline-primary" type="submit">Salvar IP</button>
+                                </div>
+                                <div class="form-text">Deixe em branco ou atualize para o IP da sua VPS/PC.</div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        <% }) %>
+    </div>
+<% } %>
+
+</div>
+</body>
+</html>
